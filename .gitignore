@@ -10,12 +10,13 @@
 # Markdown — ignore all docs/notes; keep only the public README
 *.md
 !README.md
+!1000BetsTracked/README.md
 
 # Personal / local-only state
 state.json
 instructions.txt
 
-# Claude Code local config
+# Local editor/assistant config
 .claude/
 
 # Python
@@ -24,6 +25,7 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+.pytest_cache/
 
 # C++ build output
 build/
@@ -36,31 +38,6 @@ build/
 .vscode/
 *.swp
 
-# Runtime data (snapshots, logs, pids, local caches)
-data/snapshots/
-data/kalshi_snapshots/
-data/polymarket_snapshots/
-data/*.log
-data/*.pid
-data/stdout.log
-data/dashboard.log
-data/_baseline_*
-data/_refactor_*
-data/match_report.json
-data/match_report_props.json
-data/paper_trades.jsonl
-data/paper_settlements.jsonl
-data/paper_closes.jsonl
-data/paper_reverify.jsonl
-data/sanity_rejected.jsonl
-data/real_trades.jsonl
-data/real_fills.jsonl
-data/real_settlements.jsonl
-data/real_closes.jsonl
-data/real_halt.json
-data/balance_snapshots.jsonl
-
-# Probe artifacts (NOTES.md inside each is also ignored by *.md rule above)
-data/kalshi_probe/
-data/pinnacle_probe/
-data/polymarket_probe/
+# Runtime data written by the pollers and trackers (snapshots, logs, trade
+# logs, probe output). The committed paper-trade history is 1000BetsTracked/.
+data/
