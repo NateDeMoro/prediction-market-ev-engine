@@ -9,7 +9,8 @@ use when:
 Haircut: fair_adj = fair - K * fair * (1 - fair)   (K = 0.064 by default)
 Threshold: same per-book formula real_tracker / paper_tracker uses.
 
-Run: python3 -m analysis.backtest_haircut
+Run: python3 -m analysis.backtest_haircut            (uses 1000BetsTracked/)
+     DATA=data python3 -m analysis.backtest_haircut  (uses live data/)
 """
 from __future__ import annotations
 
@@ -27,7 +28,7 @@ from pmev.adapters import adapter_for
 from pmev.execution import paper as pt
 from pmev import config
 
-DATA_DIR = os.path.join(DIR, "data")
+DATA_DIR = os.path.join(DIR, os.getenv("DATA", "1000BetsTracked"))
 TRADES = os.path.join(DATA_DIR, "paper_trades.jsonl")
 SETTLES = os.path.join(DATA_DIR, "paper_settlements.jsonl")
 
